@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # EduQuest
 
 **EduQuest** — вебплатформа для організації та виконання домашніх завдань із тестуванням, елементами гейміфікації та генерацією мотиваційних повідомлень за допомогою локальної мовної моделі.
@@ -461,4 +460,3 @@ python manage.py test
 
 This project is licensed under the MIT License.
 See the [LICENSE](LICENSE) file for details.
->>>>>>> 4915989 (Add MIT license)
