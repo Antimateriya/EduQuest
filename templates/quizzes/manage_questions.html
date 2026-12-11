@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Питання до: {{ assignment.title }}</h2>
+<a href="{% url 'teacher_dashboard' %}" class="btn btn-secondary mb-3">Назад</a>
+<a href="{% url 'add_question' assignment.id %}" class="btn btn-success mb-3">Додати питання</a>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Питання</th>
+            <th>Дії</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for question in questions %}
+        <tr>
+            <td>{{ question.text }}</td>
+            <td>
+                <a href="{% url 'edit_question' question.id %}" class="btn btn-sm btn-warning">Редагувати</a>
+                <a href="{% url 'delete_question' question.id %}" class="btn btn-sm btn-danger">Видалити</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

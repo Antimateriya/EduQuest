@@ -1,0 +1,60 @@
+<!-- templates/quizzes/take_quiz.html -->
+{% extends 'base.html' %}
+
+{% block title %}{{ assignment.title }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="mb-4">
+            <a href="{% url 'home' %}" class="text-decoration-none text-secondary small fw-medium">
+                <i class="bi bi-arrow-left me-1"></i> Повернутися до завдань
+            </a>
+        </div>
+        
+        <div class="card mb-4 border-0 bg-white">
+            <div class="card-body p-4 p-md-5">
+                <h2 class="fw-bold mb-3">{{ assignment.title }}</h2>
+                <p class="text-secondary mb-0">{{ assignment.description }}</p>
+            </div>
+        </div>
+        
+        <form action="{% url 'submit_quiz' assignment.id %}" method="POST">
+            {% csrf_token %}
+            
+            {% for question in questions %}
+            <div class="card mb-4 border-0">
+                <div class="card-body p-4 p-md-5">
+                    <h5 class="fw-semibold mb-4">
+                        <span class="text-primary me-2">{{ forloop.counter }}.</span> {{ question.text }}
+                    </h5>
+                    <div class="d-flex flex-column gap-3">
+                        {% for choice in question.choices.all %}
+                        <label class="form-check border rounded-3 p-3 m-0 w-100" style="cursor: pointer;">
+                            <div class="d-flex align-items-center">
+                                <input class="form-check-input m-0 me-3 fs-5" type="radio" 
+                                       name="question_{{ question.id }}" 
+                                       value="{{ choice.id }}" required>
+                                <span class="form-check-label">{{ choice.text }}</span>
+                            </div>
+                        </label>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+            
+            <div class="d-flex justify-content-end mt-4 mb-5">
+                <button type="submit" class="btn btn-primary btn-lg px-5">Завершити тест</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+    .form-check:has(input:checked) {
+        border-color: #0d6efd !important;
+        background-color: #f8fbff;
+    }
+</style>
+{% endblock %}

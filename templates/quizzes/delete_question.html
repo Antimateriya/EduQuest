@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Видалення питання</h2>
+<p>Ви впевнені, що хочете видалити питання "{{ question.text }}"?</p>
+<form method="POST">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Так, видалити</button>
+    <a href="{% url 'manage_questions' question.assignment.id %}" class="btn btn-secondary">Скасувати</a>
+</form>
+{% endblock %}

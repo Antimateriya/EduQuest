@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Результати: {{ assignment.title }}</h2>
+<a href="{% url 'teacher_dashboard' %}" class="btn btn-secondary mb-3">Назад</a>
+
+<table class="table border">
+    <thead>
+        <tr>
+            <th>Студент</th>
+            <th>Статус</th>
+            <th>Оцінка</th>
+            <th>XP Отримано</th>
+            <th>Дата здачі</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for sub in submissions %}
+        <tr>
+            <td>{{ sub.student.username }}</td>
+            <td>{{ sub.get_status_display }}</td>
+            <td>{% if sub.score is not None %}{{ sub.score }}%{% else %}-{% endif %}</td>
+            <td>+{{ sub.xp_earned }}</td>
+            <td>{{ sub.completed_at|date:"d.m.Y H:i"|default:"-" }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

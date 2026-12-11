@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Додати питання до "{{ assignment.title }}"</h2>
+<form method="POST">
+    {% csrf_token %}
+    
+    <h4>Текст питання</h4>
+    {{ q_form.as_p }}
+    
+    <hr>
+    <h4>Варіанти відповідей</h4>
+    {{ c_formset.management_form }}
+    
+    {% for form in c_formset %}
+        <div class="border p-2 mb-2">
+            Відповідь {{ forloop.counter }}: <br>
+            {{ form.text.label_tag }} {{ form.text }} <br>
+            {{ form.is_correct.label_tag }} {{ form.is_correct }}
+        </div>
+    {% endfor %}
+    
+    <button type="submit" class="btn btn-success mt-3">Зберегти питання</button>
+</form>
+{% endblock %}

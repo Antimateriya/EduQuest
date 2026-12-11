@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Результат: {{ submission.assignment.title }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 mt-5">
+        <div class="card shadow border-0">
+            <div class="card-body text-center p-5">
+                <h2 class="mb-4">Тест завершено!</h2>
+                
+                <div class="display-1 mb-3
+                    {% if submission.score >= 80 %}text-success
+                    {% elif submission.score >= 50 %}text-warning
+                    {% else %}text-danger{% endif %}">
+                    {{ submission.score }}%
+                </div>
+                
+                <p class="lead">Отримано досвіду: <strong class="text-success">+{{ submission.xp_earned }} XP</strong></p>
+                
+                <hr class="my-4">
+                
+                <div class="alert bg-light border">
+                    <h5 class="text-primary mb-3">AI Асистент:</h5>
+                    <p class="mb-0 fst-italic fs-5">"{{ ai_message }}"</p>
+                </div>
+                
+                <a href="{% url 'home' %}" class="btn btn-primary mt-4">Повернутися до завдань</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

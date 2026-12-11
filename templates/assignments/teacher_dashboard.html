@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Панель викладача</h2>
+<a href="{% url 'create_assignment' %}" class="btn btn-primary mb-3">Створити нове завдання</a>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Назва</th>
+            <th>Дедлайн</th>
+            <th>Питань</th>
+            <th>Дії</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for assignment in assignments %}
+        <tr>
+            <td>{{ assignment.title }}</td>
+            <td>{{ assignment.deadline|date:"d.m.Y H:i" }}</td>
+            <td>{{ assignment.questions.count }}</td>
+            <td>
+                <a href="{% url 'add_question' assignment.id %}" class="btn btn-sm btn-success">+ Питання</a>
+                <a href="{% url 'manage_questions' assignment.id %}" class="btn btn-sm btn-primary">Змінити</a>
+                <a href="{% url 'assignment_results' assignment.id %}" class="btn btn-sm btn-info">Результати</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

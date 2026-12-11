@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Домашні завдання{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="fw-bold text-dark m-0">Мої завдання</h3>
+</div>
+
+<div class="row g-4">
+    {% for item in assignments %}
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-body p-4 d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <span class="badge 
+                        {% if item.status == 'not_started' %}bg-light text-secondary border
+                        {% elif item.status == 'in_progress' %}bg-primary-subtle text-primary
+                        {% else %}bg-success-subtle text-success{% endif %} rounded-pill px-3 py-2">
+                        {% if item.status == 'not_started' %}Нове
+                        {% elif item.status == 'in_progress' %}В процесі
+                        {% else %}{{ item.score }}%{% endif %}
+                    </span>
+                    <small class="text-muted fw-medium"><i class="bi bi-calendar3 me-1"></i>{{ item.assignment.deadline|date:"d.m" }}</small>
+                </div>
+                
+                <h5 class="card-title fw-bold text-dark mb-2">{{ item.assignment.title }}</h5>
+                <p class="card-text text-secondary small flex-grow-1">{{ item.assignment.description|truncatechars:100 }}</p>
+                
+                <div class="mt-4 pt-3 border-top">
+                    {% if item.status != 'completed' %}
+                    <a href="{% url 'take_quiz' item.assignment.id %}" class="btn btn-primary w-100">Почати виконання</a>
+                    {% else %}
+                    <button class="btn btn-light w-100 text-success fw-bold" disabled>
+                        <i class="bi bi-check2-circle me-1"></i>Виконано
+                    </button>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12 text-center py-5">
+        <div class="text-muted mb-3"><i class="bi bi-inbox fs-1"></i></div>
+        <h5 class="text-secondary fw-normal">Наразі немає активних завдань</h5>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
